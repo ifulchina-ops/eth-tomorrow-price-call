@@ -4,22 +4,24 @@
 // Writes one short ETH forecast (price call, thesis, invalidation) to
 // /output/entry.txt. The gate allows 1-600 characters of UTF-8 text.
 //
-// Market basis at build time (03:35 WITA, 6 Dec 2026): ETH spot
-// $1,318.80 (CoinGecko), -15.19% over 24h. Daily closes ran $1,647
-// (2 Dec) -> $1,614 (3 Dec) -> $1,414 (4 Dec), with a $1,243 intraday
-// low and roughly $42.8B of 24h volume: a three-day liquidation flush.
-// The call is a relief bounce toward the $1,385-$1,414 breakdown shelf
-// as forced sellers exhaust and crowded shorts cover; an hourly close
-// below $1,240 invalidates it.
+// Market basis at reprice time (19:46 WITA, 6 Dec 2026): ETH spot
+// $1,407.90 (Binance via Finnhub). The 4-6 Dec liquidation flush
+// printed a $1,243.20 capitulation wick, closed 5 Dec at $1,329.78,
+// and reclaimed $1,400 intraday on 6 Dec (day high $1,422.73). The
+// first entry called a relief bounce to $1,385 off a $1,319 basis;
+// that bounce has already played out and spot now trades above the
+// old call, so this reprice updates the call to the new structure:
+// the $1,385-$1,414 breakdown shelf flipped to support, dips into
+// the $1,390s bought, target the $1,434 resistance test, invalidation
+// on an hourly close below $1,360.
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const ENTRY =
-  'Call: ETH rises to $1,385 tomorrow (7 Dec). ' +
-  'Spot is $1,319 at 03:35 WITA 6 Dec, down 15.2% in 24h after closes of $1,647, $1,614, $1,414 — a three-day liquidation flush that printed a $1,243 intraday low on $42.8B volume. ' +
-  'A flush this size exhausts forced sellers: leveraged longs are out, shorts are crowded at the low, funding has flattened — tomorrow\'s marginal flow is short covering, not fresh selling. ' +
-  'Reclaiming $1,330 forces covers toward the $1,385–$1,414 breakdown shelf. ' +
-  'Invalidation: an hourly close below $1,240 means the flush is unfinished and this call is wrong.';
+  'Call: ETH closes tomorrow (7 Dec) at $1,428. ' +
+  'Spot $1,408 at 19:46 WITA 6 Dec after a capitulation wick to $1,243 and a same-day reclaim of $1,400 (day high $1,423): the $1,385-$1,414 breakdown shelf has flipped to support, lows keep rising, and dips into the $1,390s keep getting bought. ' +
+  'Shorts crowded at the low still have to cover into thin Sunday books, so the path of least resistance is a test of $1,434 resistance. ' +
+  'Invalidation: an hourly close below $1,360 means the reclaim failed and $1,330 retests.';
 
 if (ENTRY.trim().length === 0) throw new Error('entry must not be empty');
 if (ENTRY.length > 600) throw new Error(`entry is ${ENTRY.length} chars, gate allows 600`);
